@@ -17,9 +17,10 @@ The package is the official PortMaster port
 with these changes:
 
 - `gta3/re3_vk` is the Vulkan build. The official `re3` (OpenGL ES) and `re3_gl` (desktop GL) stay.
-- The launcher runs `re3_vk` and paces it with vsync (60 fps) instead of the 30 fps limiter. If `re3_vk`
-  can't start (no Vulkan driver, or glibc older than 2.38), it falls back to `re3`. Devices with desktop GL
-  use `re3_gl`, as before.
+- The launcher runs `re3_vk` with vsync. The game logic stays at 30 Hz and the frames in between are
+  interpolated, up to the screen's refresh rate (60 Hz on the R36S). Cutscenes, menus and replays are not
+  interpolated. If `re3_vk` can't start (no Vulkan driver, or glibc older than 2.38), it falls back to `re3`.
+  Devices with desktop GL use `re3_gl`, as before. Both OpenGL builds are locked to 30 fps.
 - `gta3/licenses/` holds the licenses of the libraries built into `re3_vk`.
 
 The first launch builds the Vulkan pipeline and texture caches in `gta3/vkcache`, so the first minutes
@@ -30,24 +31,18 @@ in the release zip.
 
 ## Build from source
 
+The source of `re3_vk` is the patch in [re3-Vulkan](https://github.com/Polarrrris/re3-Vulkan). It has everything:
+the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files.
+Follow the guide there for a PC build. For aarch64, run its `build.sh` once to get the patched `source/`
+directory, then cross-compile that with a toolchain file and a Debian 13 sysroot (SDL2, Vulkan, OpenAL, mpg123):
+
 ```sh
-git clone -b sdl2 https://github.com/nosro1/re3.git re3
-cd re3
-git checkout ead2747e
-git am /path/to/re3-vulkan.patch
-git submodule sync && git submodule update --init vendor/librw
-cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+cmake -S source -B build-a64 -DCMAKE_TOOLCHAIN_FILE=/path/to/aarch64.cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DCMAKE_C_FLAGS="-fno-strict-aliasing -fwrapv" \
   -DCMAKE_CXX_FLAGS="-fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks" \
   -DLIBRW_PLATFORM=GL3 -DLIBRW_GL3_GFXLIB=SDL2 -DLIBRW_GL3_VULKAN=ON \
-  -DLIBRW_TOOLS=OFF -DLIBRW_INSTALL=OFF -DRE3_INSTALL=OFF
-cmake --build build -j
+  -DLIBRW_TOOLS=OFF -DLIBRW_INSTALL=OFF -DRE3_INSTALL=OFF -DRE3_FIXED30=ON
+cmake --build build-a64 -j --target re3
 ```
 
-The flags `-fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks` are needed with newer
-compilers, or the game scripts break. For aarch64, cross-compile with a toolchain file and a Debian 13
-sysroot (SDL2, Vulkan, OpenAL, mpg123).
-
-`re3-vulkan.patch` points the `vendor/librw` submodule at librw-vulkan and enables the Neo pipelines,
-post effects, screen droplets and new renderer on the Vulkan backend. It also makes re3 exit with an error
-when the renderer can't start, so the launcher can fall back.
+The `-f` flags are needed with newer compilers, or the game scripts break.
