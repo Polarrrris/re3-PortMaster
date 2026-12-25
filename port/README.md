@@ -6,10 +6,14 @@ The Vulkan renderer is [librw-vulkan](https://github.com/Polarrrris/librw-vulkan
 
 ## Installation
 
-Copy all files from the original game into `ports/gta3/`, or the folder that `ps2import` of [re3-Vulkan](https://github.com/Polarrrris/re3-Vulkan) makes from your disc of the US PS2 version.
+1. Copy the image of your own American PS2 disc (SLUS-20062) into `roms/ports/gta3/`: an `.iso` (4.6 GB) or a `.chd` (about 0.7 GB), with any file name. A FAT32 card can only take the `.chd`, its files can't be larger than 4 GB.
+2. Start "Grand Theft Auto 3" from Ports. The first start makes the game's files from the image, which takes some minutes and needs 1.2 GB more. Then the game starts, and you can delete the image.
 
-The game requires assets from the classic version released in 2002 (not the Definitive Edition, 2021).
-Versions from Steam (no longer available to buy) and Rockstar Store are confirmed to work fine.
+If the card has no room for both, run `ps2import DISC.iso NEW_FOLDER` of [re3-Vulkan](https://github.com/Polarrrris/re3-Vulkan#readme) on a Linux PC and copy the contents of the folder it makes into `gta3/`.
+
+**With the PC version:** instead of step 1, copy all files of the classic version (2002, not the Definitive Edition) into `gta3/`.
+
+The PS2 version needs the Vulkan build.
 
 If needed, readjust analog sticks sensitivity/deadzone by changing
 [Left,Right]StickSens[X,Y] or [Left,Right]StickDeadzone values in re3.ini.

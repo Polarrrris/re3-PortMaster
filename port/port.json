@@ -13,7 +13,7 @@
             "Polarrrris"
         ],
         "desc": "Welcome to Liberty City. Where it all began. The critically acclaimed blockbuster Grand Theft Auto III brings to life the dark and seedy underworld of Liberty City. With a massive and diverse open world, a wild cast of characters from every walk of life, and the freedom to explore at will, Grand Theft Auto III puts the dark, intriguing, and ruthless world of crime at your fingertips.",
-        "inst": "Copy all files from the original game to roms/ports/gta3. The game requires assets from the classic version released in 2001 (not the Definitive Edition, 2021). Versions from Steam and Rockstar Store are confirmed to work fine.\n\nIf needed, readjust analog sticks sensitivity by changing LeftStickSens/RightStickSens values in re3.ini.\n\nOn devices with a Vulkan driver the game runs with a Vulkan renderer; otherwise it falls back to OpenGL ES.",
+        "inst": "Copy the image (.iso or .chd) of your own American PS2 disc (SLUS-20062) to roms/ports/gta3 and start the game. The first start makes the game's files from it, which takes some minutes and needs 1.2 GB more; then the image can be deleted. Or copy all files of the classic PC version (2002) there.\n\nIf needed, readjust analog sticks sensitivity by changing LeftStickSens/RightStickSens values in re3.ini.\n\nOn devices with a Vulkan driver the game runs with a Vulkan renderer; otherwise it falls back to OpenGL ES.",
         "genres": [
             "action"
         ],
