@@ -5,6 +5,8 @@ librw Vulkan backend from [librw-vulkan](https://github.com/Polarrrris/librw-vul
 PortMaster port. Tested on the R36S (Mali-G31, dArkOS): about 23 fps with OpenGL ES, 60 fps with Vulkan.
 
 No game data is included. You need the files of the classic PC version (2002, not the Definitive Edition, 2021).
+Or your disc of the US PS2 version: [re3-Vulkan](https://github.com/Polarrrris/re3-Vulkan#readme)'s `ps2import` makes a game folder
+from its image on a Linux PC. Copy that folder's contents instead of the PC files. It needs the Vulkan build.
 
 ## Install
 
@@ -19,8 +21,10 @@ with these changes:
 - `gta3/re3_vk` is the Vulkan build. The official `re3` (OpenGL ES) and `re3_gl` (desktop GL) stay.
 - The launcher runs `re3_vk` with vsync. The game logic stays at 30 Hz and the frames in between are
   interpolated, up to the screen's refresh rate (60 Hz on the R36S). Cutscenes, menus and replays are not
-  interpolated. If `re3_vk` can't start (no Vulkan driver, or glibc older than 2.38), it falls back to `re3`.
+  interpolated. **Options > Graphics Setup** has the frame rate (30 turns the interpolation off), PS2 Graphics and
+  PS2 Alpha Test, which keeps the soft edges of plants from hiding what is behind them. If `re3_vk` can't start (no Vulkan driver, or glibc older than 2.38), it falls back to `re3`.
   Devices with desktop GL use `re3_gl`, as before. Both OpenGL builds are locked to 30 fps.
+- Your settings (`gta3/re3.ini`) are kept when you update. The first launch makes them from `re3.ini.default`.
 - `gta3/licenses/` holds the licenses of the libraries built into `re3_vk`.
 
 The first launch builds the Vulkan pipeline and texture caches in `gta3/vkcache`, so the first minutes

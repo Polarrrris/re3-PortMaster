@@ -36,7 +36,7 @@ FreeCam=0
 [Graphics]
 AspectRatio=0
 VSync=0
-FrameLimiter=1
+FrameLimiter=0
 Trails=0
 MultiSampling=0
 ColourFilter=0

@@ -30,9 +30,16 @@ if [ ! -d "$GAMEDIR/data" ]; then
   exit 1
 fi
 
-# re3 files overwrite some of the game's, so they are installed after the game files
+# settings: this port's own at first. ps2import (the PS2 version's data) leaves a re3.ini with nothing but [PS2]
+if ! grep -qs '^\[Bindings\]' re3.ini; then
+  grep -qs '^\[PS2\]' re3.ini && touch ps2data.txt
+  { cat re3.ini.default; echo; cat re3.ini 2>/dev/null; } > re3.ini.new
+  mv re3.ini.new re3.ini
+fi
+
+# re3 files overwrite some of the game's, so they are installed after the game files. ps2import has put them in already
 if [ -d "$GAMEDIR/re3-data" ]; then
-  cp -rf "$GAMEDIR/re3-data"/* "$GAMEDIR" && rm -rf "$GAMEDIR/re3-data"
+  { [ -f ps2data.txt ] || cp -rf "$GAMEDIR/re3-data"/* "$GAMEDIR"; } && rm -rf "$GAMEDIR/re3-data"
 fi
 
 chmod +x re3 re3_gl re3_vk
@@ -51,9 +58,9 @@ fi
 
 export LD_LIBRARY_PATH="$GAMEDIR/libs:$LD_LIBRARY_PATH"
 
-# Vulkan: 30 Hz game logic with interpolated frames, paced by vsync. Needs the frame limiter off.
+# Vulkan: 30 Hz game logic, paced by vsync. The menu's Frame Rate (FrameLimiter, FrameRateCap) stays as chosen.
 VS=$(sed -n 's/^VSync=//p' re3.ini)
-sed -i -e 's/^FrameLimiter=.*/FrameLimiter=0/' -e 's/^VSync=.*/VSync=1/' re3.ini
+sed -i 's/^VSync=.*/VSync=1/' re3.ini
 
 $GPTOKEYB "re3_vk" &
 pm_platform_helper "$GAMEDIR/re3_vk"
