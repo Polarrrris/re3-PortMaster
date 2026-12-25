@@ -29,6 +29,7 @@ with these changes:
   PS2 Alpha Test, which keeps the soft edges of plants from hiding what is behind them. If `re3_vk` can't start (no Vulkan driver, or glibc older than 2.38), it falls back to `re3`.
   Devices with desktop GL use `re3_gl`, as before. Both OpenGL builds are locked to 30 fps.
 - Your settings (`gta3/re3.ini`) are kept when you update. The first launch makes them from `re3.ini.default`.
+- PS2 Graphics starts off, also with the data of a PS2 disc: it is too heavy for many handhelds.
 - `gta3/licenses/` holds the licenses of the libraries built into `re3_vk`.
 
 The first launch builds the Vulkan pipeline and texture caches in `gta3/vkcache`, so the first minutes

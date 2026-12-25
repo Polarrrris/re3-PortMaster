@@ -34,9 +34,10 @@ if [ ! -d "$GAMEDIR/data" ]; then
   disc_import || { pm_finish; exit 1; }
 fi
 
-# settings: this port's own at first. ps2import (the PS2 version's data) leaves a re3.ini with nothing but [PS2]
+# settings: this port's own at first. ps2import (the PS2 version's data) leaves a re3.ini with nothing but [PS2], which turns
+# PS2 Graphics on: too heavy for many handhelds, so it starts off here. The menu's choice stays
 if ! grep -qs '^\[Bindings\]' re3.ini; then
-  grep -qs '^\[PS2\]' re3.ini && touch ps2data.txt
+  grep -qs '^\[PS2\]' re3.ini && touch ps2data.txt && sed -i 's/^Graphics=.*/Graphics=0/' re3.ini
   { cat re3.ini.default; echo; cat re3.ini 2>/dev/null; } > re3.ini.new
   mv re3.ini.new re3.ini
 fi
