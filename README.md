@@ -54,15 +54,15 @@ in the release zip.
 
 ## Build from source
 
-The source of `re3_vk` is the patch in [re3-Vulkan](https://github.com/Polarrrris/re3-Vulkan). It has everything:
+The source of `re3_vk` is [re3-Vulkan](https://github.com/Polarrrris/re3-Vulkan). It has everything:
 the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files. The second
 screen is only in this port: `ci/second-screen.patch` for re3-Vulkan and `ci/librw-second-screen.patch` for its `vendor/librw`,
 which `ci/build.sh` applies.
-Follow the guide there for a PC build. For aarch64, run its `build.sh` once to get the patched `source/`
-directory, then cross-compile that with a toolchain file and a Debian 13 sysroot (SDL2, Vulkan, OpenAL, mpg123):
+Follow the guide there for a PC build. For aarch64, cross-compile it (with its submodule `vendor/librw`)
+with a toolchain file and a Debian 13 sysroot (SDL2, Vulkan, OpenAL, mpg123):
 
 ```sh
-cmake -S source -B build-a64 -DCMAKE_TOOLCHAIN_FILE=/path/to/aarch64.cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+cmake -S re3-Vulkan -B build-a64 -DCMAKE_TOOLCHAIN_FILE=/path/to/aarch64.cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DCMAKE_C_FLAGS="-fno-strict-aliasing -fwrapv" \
   -DCMAKE_CXX_FLAGS="-fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks" \
   -DLIBRW_PLATFORM=GL3 -DLIBRW_GL3_GFXLIB=SDL2 -DLIBRW_GL3_VULKAN=ON \
