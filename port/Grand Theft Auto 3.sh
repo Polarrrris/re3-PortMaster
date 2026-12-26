@@ -67,6 +67,13 @@ export LD_LIBRARY_PATH="$GAMEDIR/libs:$LD_LIBRARY_PATH"
 VS=$(sed -n 's/^VSync=//p' re3.ini)
 sed -i 's/^VSync=.*/VSync=1/' re3.ini
 
+# Two built-in panels: the map, the weapons and a touch camera on the second one. A television doesn't count
+PANELS=0
+for panel in /sys/class/drm/card*-{DSI,eDP,LVDS,DPI}-*/status; do
+  [ "$(cat "$panel" 2>/dev/null)" = connected ] && PANELS=$((PANELS + 1))
+done
+[ $PANELS -ge 2 ] && export RW_VK_SECOND_SCREEN=${RW_VK_SECOND_SCREEN:-1}
+
 $GPTOKEYB "re3_vk" &
 pm_platform_helper "$GAMEDIR/re3_vk"
 START=$SECONDS

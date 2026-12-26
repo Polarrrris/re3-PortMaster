@@ -4,6 +4,8 @@ Thanks to halpz and the [re3](https://github.com/halpz/re3) project, [Nosro1](ht
 
 The Vulkan renderer is [librw-vulkan](https://github.com/Polarrrris/librw-vulkan). On devices with a Vulkan driver the game uses it (`re3_vk`), otherwise it falls back to OpenGL ES (`re3`). With Vulkan the game logic runs at 30 Hz and the frames in between are interpolated, up to the screen's refresh rate; the OpenGL builds are locked to 30 fps. On the R36S it runs at 60 fps instead of about 23. The first launch is slower while shaders and textures are cached in `ports/gta3/vkcache`.
 
+On a handheld with two built-in panels and a Vulkan driver, the second one shows the map and the weapons and turns the camera by touch.
+
 ## Installation
 
 1. Copy the image of your own American PS2 disc (SLUS-20062) into `roms/ports/gta3/`: an `.iso` (4.6 GB) or a `.chd` (about 0.7 GB), with any file name. A FAT32 card can only take the `.chd`, its files can't be larger than 4 GB.

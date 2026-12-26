@@ -32,6 +32,20 @@ with these changes:
 - PS2 Graphics starts off, also with the data of a PS2 disc: it is too heavy for many handhelds.
 - `gta3/licenses/` holds the licenses of the libraries built into `re3_vk`.
 
+## Two screens
+
+On a handheld with two built-in panels, `re3_vk` shows the map, the weapons and the player's state on the second one.
+Touch it to choose a weapon, to open the big map (two fingers zoom) or the pause menu, and drag on the map to turn the
+camera. The upper picture is then free of the map and the counters. It needs a system with a Vulkan driver whose SDL sees
+both panels as displays; everywhere else nothing changes. It is new and was only tested on a PC with a simulated second
+display so far (the touch part also on a handheld), reports are welcome.
+
+Environment variables, for the launcher:
+
+- `RW_VK_SECOND_SCREEN=0` turns it off.
+- `SECOND_SCREEN_TOUCH=/dev/input/eventN` picks the touch screen, by default the first one.
+- `SECOND_SCREEN_TOUCH_MAP`: `s` swaps the axes, `x` and `y` turn them round, for example `sx`.
+
 The first launch builds the Vulkan pipeline and texture caches in `gta3/vkcache`, so the first minutes
 stutter more.
 
@@ -41,7 +55,9 @@ in the release zip.
 ## Build from source
 
 The source of `re3_vk` is the patch in [re3-Vulkan](https://github.com/Polarrrris/re3-Vulkan). It has everything:
-the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files.
+the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files. The second
+screen is only in this port: `ci/second-screen.patch` for re3-Vulkan and `ci/librw-second-screen.patch` for its `vendor/librw`,
+which `ci/build.sh` applies.
 Follow the guide there for a PC build. For aarch64, run its `build.sh` once to get the patched `source/`
 directory, then cross-compile that with a toolchain file and a Debian 13 sysroot (SDL2, Vulkan, OpenAL, mpg123):
 
