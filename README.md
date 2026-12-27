@@ -55,9 +55,8 @@ in the release zip.
 ## Build from source
 
 The source of `re3_vk` is [re3-Vulkan](https://github.com/Polarrrris/re3-Vulkan). It has everything:
-the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files. The second
-screen is only in this port: `ci/second-screen.patch` for re3-Vulkan and `ci/librw-second-screen.patch` for its `vendor/librw`,
-which `ci/build.sh` applies.
+the Vulkan backend, the interpolation and the fixes. This repository only holds the port's files. librw can
+open a second screen; what is on it is only in this port: `ci/second-screen.patch` for re3-Vulkan, which `ci/build.sh` applies.
 Follow the guide there for a PC build. For aarch64, cross-compile it (with its submodule `vendor/librw`)
 with a toolchain file and a Debian 13 sysroot (SDL2, Vulkan, OpenAL, mpg123):
 
